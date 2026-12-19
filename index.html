@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canopy Ultimate — Beyond the Canopy</title>
+<meta name="description" content="Multimodal AI biodiversity discovery: sound + photo species ID, unknown species detection, EchoGuard alerts and WildMap intelligence.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◉</text></svg>">
+<meta name="theme-color" content="#07301f">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-locked">
+<!-- CINEMATIC ARRIVAL ANIMATION -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Canopy Ultimate arrival animation">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro-glow" aria-hidden="true"></div>
+  <button id="skipIntroBtn" class="intro-skip" type="button" aria-label="Skip intro">Skip intro →</button>
+  <div class="intro-core">
+    <p class="intro-kicker">OOTY HACKS 2026 · MISSION 02 · BEYOND THE CANOPY</p>
+    <h1 aria-label="Canopy Ultimate"><span class="intro-line intro-line-1">CANOPY</span><span class="intro-line intro-line-2">ULTIMATE</span></h1>
+    <div class="intro-rule" aria-hidden="true"><i></i><b>◉</b><i></i></div>
+    <blockquote class="intro-quote" aria-label="Unknown is not failure. Unknown is discovery.">
+      <span>“Unknown</span> <span>is</span> <span>not</span> <span>failure.</span>
+      <strong><span>Unknown</span> <span>is</span> <span>discovery.”</span></strong>
+    </blockquote>
+    <p class="intro-sub">Hear the unknown. See the unseen. Never force a name on a new voice of the forest.</p>
+    <div class="intro-bar" aria-hidden="true"><i id="introBar"></i></div>
+    <button id="enterBtn" class="btn btn-lime btn-big" type="button">Enter Admin Login →</button>
+    <small class="intro-credit">Created by <b>TEAM SPARTANZZ</b></small>
+  </div>
+  <div class="intro-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+
+<!-- ADMIN LOGIN GATE -->
+<div id="loginGate" role="dialog" aria-modal="true" aria-label="Admin login" hidden>
+  <div class="login-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <form id="loginForm" class="login-card" autocomplete="off" novalidate>
+    <p class="login-kicker">◉ CANOPY ULTIMATE · ADMIN ACCESS</p>
+    <h2 class="login-title">Admin Dashboard<br><em>Login to enter.</em></h2>
+    <p class="login-steps" aria-label="Entry steps"><span>1 · Arrival</span><b>→</b><span class="on">2 · Admin Login</span><b>→</b><span>3 · Dashboard</span></p>
+    <blockquote class="login-quote">“Unknown is not failure. Unknown is discovery.”</blockquote>
+    <label class="login-field">User ID
+      <input id="loginUser" type="text" placeholder="Enter user ID" autocomplete="username" required>
+    </label>
+    <label class="login-field">Password
+      <span class="login-pass"><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" required>
+      <button id="showPassBtn" type="button" aria-label="Show password">👁</button></span>
+    </label>
+    <p id="loginError" class="login-error" role="alert" hidden></p>
+    <button class="btn btn-lime btn-big full" type="submit">Login to Dashboard →</button>
+    <small class="login-credit">Created by <b>TEAM SPARTANZZ</b> · Ooty Hacks 2026 · Mission 02</small>
+  </form>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#admin"><span class="brand-mark">◉</span><span>CANOPY <b>ULTIMATE</b><small>Beyond the Canopy · Mission 02</small></span></a>
+  <nav id="mainNav">
+    <a href="#admin">Admin Dashboard</a><a href="#dashboard">Project</a><a href="#identify">Identify</a><a href="#unknown">Unknown</a>
+    <a href="#echoguard">EchoGuard</a><a href="#wildmap">WildMap</a><a href="#library">Library</a><a href="#ask">Ask AI</a>
+  </nav>
+  <div class="top-actions">
+    <button id="voiceBtn" class="btn btn-ghost" title="Tamil voice summary">🔊 Voice</button>
+    <button id="presentBtn" class="btn btn-ghost">▶ Present</button>
+    <button id="logoutBtn" class="btn btn-ghost logout-btn" title="Logout">⎋ Logout</button>
+    <button id="menuBtn" class="btn btn-ghost menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Live forest ticker"><div id="tickerTrack"></div></div>
+
+<main>
+<!-- ADMIN DASHBOARD: FIRST SCREEN INSIDE AFTER LOGIN -->
+<div class="band band-gold"><div class="band-word" data-band>ADMIN · ADMIN · ADMIN</div><small>CONTROL ROOM · TEAM SPARTANZZ</small></div>
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="section admin-section" tabindex="-1" aria-label="Admin dashboard">
+  <div class="section-head reveal"><p class="eyebrow">ADMIN DASHBOARD · CONTROL ROOM</p><h3>Admin control. <em>Every signal, managed.</em></h3>
+  <p>Signed in as <b id="adminWho">admin</b> · <span id="adminClock"></span> · Manage users, observations, alerts and system settings from one place.</p></div>
+
+  <div class="admin-stats reveal">
+    <article class="as-lime"><small>TOTAL OBSERVATIONS</small><b id="adminStatObs">0</b><span>field ledger records</span></article>
+    <article class="as-gold"><small>KNOWN SPECIES IDS</small><b id="adminStatKnown">0</b><span>confirmed identifications</span></article>
+    <article class="as-pink"><small>UNKNOWN CLUSTERS</small><b id="adminStatUnknown">0</b><span>awaiting investigation</span></article>
+    <article class="as-coral"><small>DANGER ALERTS</small><b id="adminStatAlerts">0</b><span>EchoGuard threats</span></article>
+    <article class="as-mint"><small>ACTIVE USERS</small><b id="adminStatUsers">0</b><span>team accounts</span></article>
+    <article class="as-amber"><small>SPECIES LIBRARY</small><b id="adminStatSpecies">12</b><span>sound fingerprints</span></article>
+  </div>
+
+  <div class="admin-tabs reveal" role="tablist" aria-label="Admin panels">
+    <button class="admin-tab active" data-admin-tab="users" type="button">👥 Users</button>
+    <button class="admin-tab" data-admin-tab="observations" type="button">📋 Observations</button>
+    <button class="admin-tab" data-admin-tab="alerts" type="button">🚨 Alerts</button>
+    <button class="admin-tab" data-admin-tab="settings" type="button">⚙ Settings</button>
+    <button class="admin-tab admin-logout-tab" id="adminLogoutBtn" type="button">⎋ Logout</button>
+  </div>
+
+  <article class="panel admin-panel reveal" data-admin-panel="users">
+    <h4>👥 Team Users</h4>
+    <div class="table-wrap admin-table"><table>
+      <thead><tr><th>User ID</th><th>Name / Role</th><th>Access</th><th>Status</th><th></th></tr></thead>
+      <tbody id="adminUsersBody"></tbody>
+    </table></div>
+    <form id="addUserForm" class="admin-add-user">
+      <input id="newUserId" type="text" placeholder="New user ID" required>
+      <input id="newUserName" type="text" placeholder="Name / role (e.g. Ranger — Zone C1)" required>
+      <select id="newUserAccess"><option>Researcher</option><option>Ranger</option><option>Scientist</option><option>Viewer</option></select>
+      <button class="btn btn-dark" type="submit">+ Add User</button>
+    </form>
+  </article>
+
+  <article class="panel admin-panel reveal" data-admin-panel="observations" hidden>
+    <div class="row between"><h4>📋 Latest Observations</h4>
+      <div class="row"><button class="btn btn-dark small" id="adminExportBtn" type="button">Export CSV</button>
+      <button class="btn btn-outline small" id="adminRestoreBtn" type="button">Restore Field Ledger</button></div></div>
+    <div class="table-wrap admin-table"><table>
+      <thead><tr><th>ID</th><th>Species / Pattern</th><th>Verdict</th><th>Confidence</th><th>Zone</th><th>Priority</th></tr></thead>
+      <tbody id="adminObsBody"></tbody>
+    </table></div>
+    <p class="hint" id="adminObsSummary"></p>
+  </article>
+
+  <article class="panel admin-panel reveal" data-admin-panel="alerts" hidden>
+    <div class="row between"><h4>🚨 EchoGuard Alerts</h4>
+      <button class="btn btn-outline small" id="adminClearAlertsBtn" type="button">Clear Alert Log</button></div>
+    <ul id="adminAlertsList" class="alert-list admin-alerts"></ul>
+    <p class="hint" id="adminAlertsEmpty" hidden>No alerts in the log. EchoGuard is listening.</p>
+  </article>
+
+  <article class="panel admin-panel reveal" data-admin-panel="settings" hidden>
+    <h4>⚙ System Settings</h4>
+    <label class="admin-setting">Unknown-detection threshold — below this confidence a pattern stays UNKNOWN
+      <span class="admin-range"><input id="setThreshold" type="range" min="35" max="75" step="1" value="55"><b id="setThresholdVal">55%</b></span>
+    </label>
+    <label class="admin-check"><input id="setEcho" type="checkbox" checked> EchoGuard ranger alerts enabled</label>
+    <label class="admin-check"><input id="setVoice" type="checkbox" checked> Tamil voice summaries enabled</label>
+    <label class="admin-check"><input id="setHeat" type="checkbox" checked> WildMap heatmap on by default</label>
+    <div class="row">
+      <button class="btn btn-lime" id="saveSettingsBtn" type="button">Save Settings</button>
+      <button class="btn btn-outline" id="resetSettingsBtn" type="button">Reset Settings</button>
+    </div>
+    <p class="hint" id="settingsSaved"></p>
+  </article>
+</section>
+
+
+<!-- HERO / DASHBOARD -->
+<section class="giant-hero" aria-label="Canopy Ultimate">
+  <div class="giant" data-slide="-1">CANOPY</div>
+  <div class="orb-wrap" id="orbWrap" title="Drag to spin"><div class="orb-ring r2"></div><div class="orb-ring"></div><div class="orb"></div><span class="orb-chip oc1">KNOWN</span><span class="orb-chip oc2">UNKNOWN</span><span class="orb-chip oc3">NOISE</span><span class="orb-chip oc4">DNA</span></div>
+  <div class="giant outline" data-slide="1">ULTIMATE</div>
+  <p class="giant-sub">UNKNOWN IS DISCOVERY · DRAG THE ORB</p>
+</section>
+
+<section id="dashboard" class="hero">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">MULTIMODAL AI · OPEN-SET RECOGNITION · BIOACOUSTICS</p>
+    <h2>The forest is speaking.<br><em>We refuse to guess<br>when it whispers something new.</em></h2>
+    <p class="lead">Canopy Ultimate fuses wildlife sound, camera-trap imagery and ecological context to identify known species — and, crucially, to flag <b>unknown biological patterns</b> for scientific investigation instead of force-classifying them.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lime btn-big" href="#identify">Identify a Species</a>
+      <button class="btn btn-coral btn-big" id="tourBtn">▶ Run Project Tour</button>
+    </div>
+    <div class="hero-proof">
+      <span><b id="statObs">0</b> observations</span><span><b id="statKnown">0</b> known IDs</span>
+      <span><b id="statUnknown">0</b> unknown clusters</span><span><b id="statAlerts">0</b> EchoGuard alerts</span>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <canvas id="canopyCanvas" width="640" height="520" aria-label="Animated canopy layers"></canvas>
+    <div class="hero-card hc1"><small>LIVE SIGNAL</small><b id="liveSignal">Nilgiri Laughingthrush</b><span id="liveConf">94% confidence · Zone A3</span></div>
+    <div class="hero-card hc2"><small>OPEN-SET VERDICT</small><b class="amber">UNKNOWN CLUSTER U-07</b><span>Do not force-classify · Priority 1</span></div>
+    <div class="hero-card hc3"><small>ECHOGUARD</small><b class="red">Chainsaw pattern</b><span>Zone C1 · ranger alert ready</span></div>
+  </div>
+</section>
+
+<section class="stats reveal" aria-label="Dashboard statistics">
+  <article><small>SPECIES IN LIBRARY</small><b>12</b><span>sound fingerprints</span></article>
+  <article><small>AVG. CONFIDENCE</small><b id="avgConf">—</b><span>known identifications</span></article>
+  <article><small>NOISE REJECTED</small><b id="noiseCount">0</b><span>rain / wind / vehicle</span></article>
+  <article><small>INVESTIGATION QUEUE</small><b id="queueCount">0</b><span>ranked for scientists</span></article>
+  <article class="chart-card"><small>DETECTIONS · LAST 7 DAYS</small><canvas id="trendChart" width="520" height="150"></canvas></article>
+  <article class="chart-card donut-card"><small>VERDICT MIX · LIVE</small><canvas id="verdictChart" width="300" height="150"></canvas></article>
+</section>
+
+
+<section class="modules reveal" aria-label="All modules">
+  <a class="module-card mc-emerald" href="#identify"><span>🎙📷</span><b>Identify</b><small>Sound + photo fusion</small></a>
+  <a class="module-card mc-gold" href="#unknown"><span>❓</span><b>Unknown Clusters</b><small>Open-set discovery</small></a>
+  <a class="module-card mc-coral" href="#echoguard"><span>🚨</span><b>EchoGuard</b><small>Poacher alerts live</small></a>
+  <a class="module-card mc-pink" href="#wildmap"><span>🗺</span><b>WildMap</b><small>Heatmap + pins</small></a>
+  <a class="module-card mc-lime" href="#library"><span>🦜</span><b>Library</b><small>12 sound fingerprints</small></a>
+  <a class="module-card mc-maroon" href="#ask"><span>🤖</span><b>Ask Canopy AI</b><small>Every question answered</small></a>
+  <button class="module-card mc-amber" id="moduleTourBtn" type="button"><span>▶</span><b>Project Tour</b><small>Guided live workflow</small></button>
+  <button class="module-card mc-ivory" id="moduleVoiceBtn" type="button"><span>🔊</span><b>Tamil Voice</b><small>Summary in Tamil</small></button>
+</section>
+
+
+<div class="band band-maroon"><div class="band-word" data-band>IDENTIFY · IDENTIFY · IDENTIFY</div><small>SOUND + PHOTO · ONE HONEST VERDICT</small></div>
+<!-- IDENTIFY -->
+<section id="identify" class="section">
+  <div class="section-head reveal"><p class="eyebrow">01 · MULTIMODAL IDENTIFICATION</p><h3>Sound + Photo. <em>One honest verdict.</em></h3>
+  <p>Upload a recording, record live, or select a field recording. Add a camera-trap photo and Canopy Ultimate fuses both evidences — resolving conflicts and reporting uncertainty.</p></div>
+
+  <div class="identify-grid">
+    <article class="panel reveal">
+      <h4>🎙 Acoustic Evidence</h4>
+      <div class="reference-row" id="referenceRow"></div>
+      <label class="drop" id="audioDrop">
+        <input type="file" id="audioInput" accept="audio/*" hidden>
+        <b>Drop audio here or click to upload</b><span>WAV / MP3 / M4A · analysed in your browser</span>
+      </label>
+      <div class="row">
+        <button class="btn btn-dark" id="micBtn">● Record with Mic</button>
+        <button class="btn btn-outline" id="noiseBtn">Test Rain Noise</button>
+      </div>
+      <canvas id="waveCanvas" width="560" height="110"></canvas>
+      <canvas id="specCanvas" width="560" height="150"></canvas>
+      <p class="mono" id="audioMeta">No recording yet — field recordings are ready above.</p>
+    </article>
+
+    <article class="panel reveal">
+      <h4>📷 Camera-Trap Evidence</h4>
+      <label class="drop photo-drop" id="photoDrop">
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <img id="photoPreview" alt="Camera trap preview" hidden>
+        <span id="photoHint"><b>Drop photo here or click to upload</b><br>Blurred / partial animals still analysed</span>
+      </label>
+      <div class="reference-row" id="photoRecords"></div>
+      <div class="row">
+        <label class="field">Habitat / Zone
+          <select id="zoneSelect"><option>A3 · Shola Forest</option><option>B2 · Grassland Edge</option><option>C1 · Riverine</option><option>D4 · Eucalyptus Stand</option><option>E5 · Wetland</option></select>
+        </label>
+        <label class="field">Time
+          <select id="timeSelect"><option>Dawn</option><option>Morning</option><option>Afternoon</option><option>Dusk</option><option>Night</option></select>
+        </label>
+      </div>
+      <button class="btn btn-pink btn-big full" id="fuseBtn">Fuse Evidence &amp; Identify →</button>
+      <p class="hint">Works with sound only, photo only, or both. Missing modality lowers confidence — it never invents certainty.</p>
+    </article>
+
+    <article class="panel verdict reveal" id="verdictPanel">
+      <h4>🧭 Verdict</h4>
+      <div id="verdictBody">
+        <div class="verdict-empty"><span>◉</span><b>Awaiting evidence</b><p>Select a field recording, then fuse. Known, unknown, noise and ambiguous are four different answers here.</p></div>
+      </div>
+      <div class="row">
+        <button class="btn btn-dark" id="saveObsBtn" disabled>Save Observation</button>
+        <button class="btn btn-outline" id="speakVerdictBtn" disabled>🔊 Speak</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- OBSERVATIONS -->
+<section class="section alt">
+  <div class="section-head reveal"><p class="eyebrow">02 · FIELD LEDGER</p><h3>Every observation, <em>accounted for.</em></h3></div>
+  <div class="toolbar reveal">
+    <input id="searchInput" type="search" placeholder="Search species, zone, verdict…">
+    <select id="filterSelect"><option value="all">All verdicts</option><option value="known">Known</option><option value="unknown">Unknown</option><option value="noise">Noise</option><option value="ambiguous">Ambiguous</option></select>
+    <button class="btn btn-dark" id="exportBtn">Export CSV</button>
+    <button class="btn btn-outline" id="resetBtn">Restore Field Ledger</button>
+  </div>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>ID</th><th>Species / Pattern</th><th>Verdict</th><th>Confidence</th><th>Evidence</th><th>Zone</th><th>Priority</th><th></th></tr></thead>
+    <tbody id="obsBody"></tbody>
+  </table><p id="obsEmpty" class="hint" hidden>No observations match. Clear the search.</p></div>
+</section>
+
+<div class="band band-gold"><div class="band-word" data-band>UNKNOWN · UNKNOWN · UNKNOWN</div><small>UNKNOWN IS NOT FAILURE · UNKNOWN IS DISCOVERY</small></div>
+<!-- UNKNOWN CLUSTERS -->
+<section id="unknown" class="section">
+  <div class="section-head reveal"><p class="eyebrow">03 · OPEN-SET RECOGNITION</p><h3>Unknown is not failure. <em>Unknown is discovery.</em></h3>
+  <p>Unfamiliar patterns are clustered by acoustic similarity — never squeezed into a known species. Recurring clusters rise in the investigation queue.</p></div>
+  <div class="cluster-grid" id="clusterGrid"></div>
+  <div class="panel reveal priority-panel">
+    <h4>🔬 Scientific Investigation Priority</h4>
+    <ol id="priorityList"></ol>
+  </div>
+</section>
+
+<div class="band band-emerald"><div class="band-word" data-band>ECHOGUARD · ECHOGUARD · ECHOGUARD</div><small>THE FOREST LISTENING BACK</small></div>
+<!-- ECHOGUARD -->
+<section id="echoguard" class="section dark-section">
+  <div class="section-head reveal"><p class="eyebrow light">04 · ECHOGUARD LIVE LISTENING</p><h3>The forest, <em>listening back.</em></h3>
+  <p>Live sensor network across five zones. Biological calls are logged; chainsaw, gunshot and vehicle patterns raise ranger alerts.</p></div>
+  <div class="echo-grid">
+    <article class="panel dark-panel reveal">
+      <div class="row between"><h4>Sensor Feed</h4><span class="live-dot" id="echoState">● STANDBY</span></div>
+      <canvas id="echoCanvas" width="620" height="170"></canvas>
+      <div class="row">
+        <button class="btn btn-lime" id="echoStartBtn">Start Listening</button>
+        <button class="btn btn-outline light-btn" id="echoStopBtn" disabled>Stop</button>
+        <button class="btn btn-red" id="poacherBtn">Test Poacher Sound</button>
+      </div>
+    </article>
+    <article class="panel dark-panel reveal">
+      <h4>Alert Log</h4>
+      <ul id="alertList" class="alert-list"></ul>
+      <button class="btn btn-outline light-btn" id="copyAlertBtn">Copy Latest Ranger Alert</button>
+    </article>
+  </div>
+</section>
+
+<div class="band band-coral"><div class="band-word" data-band>WILDMAP · WILDMAP · WILDMAP</div><small>WHERE LIFE GATHERS · WHERE MYSTERY HIDES</small></div>
+<!-- WILDMAP -->
+<section id="wildmap" class="section">
+  <div class="section-head reveal"><p class="eyebrow">05 · WILDMAP INTELLIGENCE</p><h3>Where life gathers. <em>Where mystery hides.</em></h3></div>
+  <div class="map-grid">
+    <article class="panel reveal">
+      <div class="row between"><h4>Nilgiri Biosphere · Survey Grid</h4>
+        <div class="row"><button class="btn btn-dark small" id="heatBtn">Heatmap: ON</button><button class="btn btn-outline small" id="pinsBtn">Pins: ON</button></div>
+      </div>
+      <canvas id="mapCanvas" width="760" height="500"></canvas>
+      <p class="hint">Click any pin to inspect that observation.</p>
+    </article>
+    <aside class="panel reveal" id="mapDetail">
+      <h4>📍 Pin Detail</h4>
+      <div id="mapDetailBody"><p class="hint">Select a pin on the map.</p></div>
+      <h4 style="margin-top:22px">Ecological Correlations</h4>
+      <ul class="corr">
+        <li><b>Dawn chorus</b> peaks 05:40–06:30 in Shola zones.</li>
+        <li><b>Unknown U-07</b> recurs near riverine C1 after rain.</li>
+        <li><b>Noise</b> rises near D4 road edge after 17:00.</li>
+        <li><b>Wetland E5</b> holds highest species richness.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<div class="band band-ivory"><div class="band-word" data-band>KINGDOM · KINGDOM · KINGDOM</div><small>KNOWN VOICES OF THE NILGIRIS</small></div>
+<!-- LIBRARY -->
+<section id="library" class="section alt">
+  <div class="section-head reveal"><p class="eyebrow">06 · SOUND FINGERPRINT LIBRARY</p><h3>Known voices of the Nilgiris.</h3>
+  <p>Tap any species to load its fingerprint into the identifier. Frequency band, call pattern and habitat plausibility are checked on every verdict.</p></div>
+  <div class="library-grid" id="libraryGrid"></div>
+</section>
+
+<div class="band band-pink"><div class="band-word" data-band>ASK AI · ASK AI · ASK AI</div><small>EVERY QUESTION · AN OPTIMISED ANSWER</small></div>
+<!-- ASK AI -->
+<section id="ask" class="section">
+  <div class="section-head reveal"><p class="eyebrow">07 · ASK CANOPY AI</p><h3>Every question. <em>An optimised answer.</em></h3></div>
+  <div class="ask-grid">
+    <article class="panel reveal">
+      <div id="chatLog" class="chat-log"></div>
+      <div class="row chat-row">
+        <input id="chatInput" type="text" placeholder="Ask about unknown species, noise, workflow, features…">
+        <button class="btn btn-pink" id="chatSendBtn">Ask →</button>
+      </div>
+      <div class="reference-row" id="chatChips"></div>
+    </article>
+    <aside class="panel reveal project-panel">
+      <h4>🌿 Project Features &amp; Workflow</h4>
+      <ol class="workflow-steps">
+        <li><b>Capture</b><span>Field audio, live mic and camera-trap photo enter one workspace.</span></li>
+        <li><b>Analyse</b><span>Waveform, spectrogram bands and visual features are extracted.</span></li>
+        <li><b>Fuse</b><span>Sound + photo + habitat + time produce one explained verdict.</span></li>
+        <li><b>Discover</b><span>Unknown patterns cluster and rise in the investigation queue.</span></li>
+        <li><b>Protect &amp; Map</b><span>EchoGuard raises ranger alerts; WildMap shows where life gathers.</span></li>
+      </ol>
+      <ul class="feature-tags">
+        <li>Open-set unknown detection</li><li>Noise rejection</li><li>Evidence bars</li>
+        <li>Field ledger + CSV</li><li>Tamil voice</li><li>Ask Canopy AI</li>
+      </ul>
+      <button class="btn btn-dark full" id="workflowBtn">▶ Start Project Workflow</button>
+    </aside>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <h3>“Beyond the canopy,<br>every unknown voice is a species<br>waiting for its name.”</h3>
+  <p>Canopy Ultimate · Ooty Hacks 2026 · Mission 02</p>
+  <button class="btn btn-lime btn-big" id="topBtn">Back to Dashboard ↑</button>
+</section>
+</main>
+
+<footer>
+  <b>CANOPY ULTIMATE</b><span>Created by TEAM SPARTANZZ</span><span>Multimodal biodiversity discovery · Open-set recognition · EchoGuard · WildMap</span>
+  <span>Canopy Ultimate system: signal-feature analysis, species fingerprint matching, open-set discovery, EchoGuard alerts and WildMap intelligence.</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="presentBar" hidden><b>Presentation Mode</b><span id="presentStep">Step 1 · Dashboard</span>
+  <button class="btn btn-lime small" id="presentNextBtn">Next →</button>
+  <button class="btn btn-outline small" id="presentExitBtn">Exit</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
